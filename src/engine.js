@@ -1293,7 +1293,7 @@ function scoreHolland(inputs) {
   const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
   for (const [key, value] of answers) {
     const text = value.toLowerCase();
-    const weight = key === "work" ? 2 : 1; // jobs you've done count double
+    const weight = { work: 2, community: 1.5, tech: 1.5 }[key] || 1; // what you've done for others counts more than a hobby
     for (const [type, keywords] of Object.entries(HOLLAND_KEYWORDS)) {
       const found = [...new Set(keywords)].filter(kw => hasWord(text, kw));
       // "event" and "events" are the same thing, so count it once.

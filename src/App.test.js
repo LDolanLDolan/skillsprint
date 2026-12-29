@@ -30,3 +30,8 @@ test("town names and parts of words are not counted", () => {
   expect(buildResults({ location: "Reading" }).empty).toBe(true);
   expect(buildResults({ interests: "parties at the start of term" }).empty).toBe(true);
 });
+
+test("someone going back to work after raising children gets people and admin jobs", () => {
+  const r = buildResults({ sport: "walking and gardening", community: "looking after my children, helping at the school fair", tech: "emails and spreadsheets", interests: "baking", work: "office reception ten years ago" });
+  expect(r.holland_top.slice().sort()).toEqual(["C", "S"]);
+});
